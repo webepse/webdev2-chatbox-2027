@@ -1,3 +1,17 @@
+# Installation
+
+```npx create-react-app chatbox27```
+
+```cd chatbox27```
+
+```npm install firebase```
+
+```npm install react-router-dom```
+
+```npm install react-transition-group --save```
+
+```npm start```
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
