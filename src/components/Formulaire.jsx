@@ -2,17 +2,19 @@ import { Component } from "react";
 
 class Formulaire extends Component {
     state = { 
-        message: ''
+        message: '',
+        length: this.props.length
      } 
 
      handleChange = event => {
         const message = event.target.value
-        //this.setState({message: message})
-        this.setState({message})
+        const length = this.props.length - message.length
+        //this.setState({message: message, length:length})
+        this.setState({message, length})
      }
 
      createMessage = () => {
-        const {pseudo, addMessage} = this.props
+        const {pseudo, addMessage, length} = this.props
         
         const message = {
             pseudo: pseudo,
@@ -22,7 +24,7 @@ class Formulaire extends Component {
         addMessage(message)
 
         // reset
-        this.setState({message:""})
+        this.setState({message:"", length:length})
 
      }
 
@@ -36,17 +38,24 @@ class Formulaire extends Component {
         this.createMessage()
      }
 
+     handleKeyUp = event => {
+        if(event.key === "Enter"){
+            this.createMessage()
+        }
+     }
+
     render() { 
         return (
             <form className="form" onSubmit={this.handleSubmit}>
                 <textarea 
                     value={this.state.message}
                     onChange={this.handleChange}
-                    maxLength='140'
+                    maxLength={this.props.length}
+                    onKeyUp={this.handleKeyUp}
                     required
                 />
                 <div className="info">
-                    140
+                    {this.state.length}
                 </div>
                 <button type="submit">
                     Envoyer

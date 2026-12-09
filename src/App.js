@@ -64,6 +64,7 @@ function App() {
       <Formulaire 
         pseudo={login}
         addMessage={addMessage}
+        length={140}
       />
     </div>
   );
