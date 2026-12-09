@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 
 class Connexion extends Component {
     state = { 
-        pseudo: "Jordan",
+        pseudo: "",
         goToChat: false
      } 
 

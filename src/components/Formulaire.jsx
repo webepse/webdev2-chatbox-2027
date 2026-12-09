@@ -1,13 +1,49 @@
 import { Component } from "react";
 
 class Formulaire extends Component {
-    state = {  } 
+    state = { 
+        message: ''
+     } 
+
+     handleChange = event => {
+        const message = event.target.value
+        //this.setState({message: message})
+        this.setState({message})
+     }
+
+     createMessage = () => {
+        const {pseudo, addMessage} = this.props
+        
+        const message = {
+            pseudo: pseudo,
+            message: this.state.message
+        }
+
+        addMessage(message)
+
+        // reset
+        this.setState({message:""})
+
+     }
+
+     handleSubmit = event => {
+        event.preventDefault()
+        // créer l'objet 
+        // {
+        //     pseudo: login,
+        //     message: message
+        // }
+        this.createMessage()
+     }
+
     render() { 
         return (
-            <form className="form">
+            <form className="form" onSubmit={this.handleSubmit}>
                 <textarea 
-                    required
+                    value={this.state.message}
+                    onChange={this.handleChange}
                     maxLength='140'
+                    required
                 />
                 <div className="info">
                     140
