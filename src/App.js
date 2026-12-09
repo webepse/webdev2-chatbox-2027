@@ -28,14 +28,37 @@ function App() {
   //   }
   // ]
 
+  // ['message-123156489','message-21316561']
+  // ['message-123156489','message-21316561'].map => 
+  // [
+  //    0 => <Message 
+  //       key={"message-21316561"}
+  //       pseudo={messages["message-21316561"].pseudo}
+  //       message={messages["message-21316561"].message}
+  //     />,
+  //     1 => <Message 
+  //       key={"message-123156489"}
+  //       pseudo={messages["message-123156489"].pseudo}
+  //       message={messages["message-123156489"].message}
+  //     />
+
+  // ]
+  const myMessages = Object.keys(messages).map(
+    key => (
+      <Message 
+        key={key}
+        pseudo={messages[key].pseudo}
+        message={messages[key].message}
+      />
+    )
+  )
+
 
   return (
     <div className="box">
       <div>
         <div className="messages">
-          <Message />
-          <Message />
-          <Message />
+          {myMessages}
         </div>
       </div>
       <Formulaire 
